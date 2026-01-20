@@ -19,7 +19,7 @@ export default function HomePage() {
 
           {/* Welcome Message */}
           <h1 className="mb-4 text-balance text-2xl font-bold text-primary sm:text-3xl">
-            ¡Is time to create your boxes!
+            It's time to create your boxes
           </h1>
           <p className="mb-8 text-muted-foreground">Organize your articles digitally. Track everything in one place.</p>
 
@@ -28,7 +28,7 @@ export default function HomePage() {
             href="/my-boxes"
             className="group flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg"
           >
-            Go to My Boxes
+            My Boxes
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Link>
 
