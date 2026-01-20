@@ -42,6 +42,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     })
   ],
   callbacks: {
+    async jwt({ token, user, account }) {
+      if (user) {
+        token.id = user.id
+      }
+      return token
+    },
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.id = token.id as string
+      }
+      return session
+    },
     authorized({ auth }) {
       // Allow access to guest users, so we return true.
       // We can check !!auth?.user for protected routes specifically if needed.
