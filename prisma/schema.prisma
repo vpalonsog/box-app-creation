@@ -84,6 +84,7 @@ model Box {
   name        String
   articleType String
   userId      String
+  unpacked    Boolean   @default(false)
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   articles    Article[]
 

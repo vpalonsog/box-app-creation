@@ -1,10 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { Package, Trash2, ChevronDown, ChevronUp } from "lucide-react"
+import { ChevronDown, ChevronUp, Package, Plus, Trash2, PackageCheck } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { type Box, useBoxes } from "@/context/box-context"
+import { EditBoxDialog } from "@/components/edit-box-dialog"
+import { ArticleTag } from "./article-tag"
+import { DeleteBoxConfirm } from "./delete-box-confirm"
+import { cn } from "@/lib/utils"
 
 interface BoxCardProps {
   box: Box
@@ -12,29 +17,43 @@ interface BoxCardProps {
 
 export function BoxCard({ box }: BoxCardProps) {
   const [expanded, setExpanded] = useState(false)
-  const { deleteBox, addArticle, deleteArticle } = useBoxes()
+  const { deleteBox, addArticle, toggleUnpack } = useBoxes()
 
   return (
-    <Card className="border-border bg-card transition-shadow hover:shadow-md">
-      <CardHeader className="pb-2">
+    <Card className={cn(
+      "border-border bg-card transition-all hover:shadow-md",
+      box.unpacked && "opacity-75 bg-secondary/10"
+    )}>
+      <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-              <Package className="h-5 w-5 text-primary" />
-            </div>
-            <div>
-              <CardTitle className="text-base text-card-foreground">{box.name}</CardTitle>
-              <span className="text-xs text-muted-foreground">{box.articleType}</span>
-            </div>
+          <div className="space-y-1">
+            <CardTitle className="flex items-center gap-2 text-primary">
+              <Package className="h-5 w-5" />
+              {box.name}
+              {box.unpacked && (
+                <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px] h-4">
+                  Unpacked
+                </Badge>
+              )}
+            </CardTitle>
+            <p className="text-xs text-muted-foreground">{box.articleType}</p>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => deleteBox(box.id)}
-            className="h-8 w-8 text-muted-foreground hover:text-destructive"
-          >
-            <Trash2 className="h-4 w-4" />
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn(
+                "h-8 w-8",
+                box.unpacked ? "text-emerald-600 hover:text-emerald-700 hover:bg-emerald-500/10" : "text-muted-foreground hover:text-primary"
+              )}
+              onClick={() => toggleUnpack(box.id, !box.unpacked)}
+              title={box.unpacked ? "Mark as packed" : "Mark as unpacked"}
+            >
+              <PackageCheck className={cn("h-4 w-4", box.unpacked && "fill-emerald-600/10")} />
+            </Button>
+            <EditBoxDialog box={box} />
+            <DeleteBoxConfirm onConfirm={() => deleteBox(box.id)} />
+          </div>
         </div>
       </CardHeader>
       <CardContent className="pt-2">
@@ -65,15 +84,7 @@ export function BoxCard({ box }: BoxCardProps) {
           <div className="mt-3 space-y-3">
             <div className="flex flex-wrap gap-2">
               {box.articles.map((article) => (
-                <span key={article.id} className="flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">
-                  {article.name}
-                  <button
-                    onClick={() => deleteArticle(article.id)}
-                    className="ml-1 rounded-full p-0.5 hover:bg-primary/20"
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </button>
-                </span>
+                <ArticleTag key={article.id} articleId={article.id} name={article.name} />
               ))}
             </div>
             <div className="flex gap-2">

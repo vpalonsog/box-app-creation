@@ -21,6 +21,7 @@ export interface Box {
   userId?: string
   createdAt?: Date
   updatedAt?: Date
+  unpacked: boolean
 }
 
 interface BoxContextType {
@@ -28,9 +29,11 @@ interface BoxContextType {
   addBox: (box: { name: string; articleType: string }) => Promise<void>
   deleteBox: (id: string) => Promise<void>
   refreshBoxes: () => Promise<void>
-  updateBox: (id: string, box: Partial<Box>) => void
+  updateBox: (id: string, values: { name: string; articleType: string }) => Promise<void>
+  toggleUnpack: (id: string, unpacked: boolean) => Promise<void>
   addArticle: (boxId: string, name: string) => Promise<void>
   deleteArticle: (articleId: string) => Promise<void>
+  updateArticle: (articleId: string, name: string) => Promise<void>
 }
 
 const BoxContext = createContext<BoxContextType | undefined>(undefined)
@@ -117,6 +120,58 @@ export function BoxProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  const updateBox = async (id: string, values: { name: string; articleType: string }) => {
+    try {
+      const result = await import("@/actions/box").then((mod) => mod.updateBox(id, values))
+      if (result.error) {
+        toast.error(result.error)
+      } else {
+        toast.success("Box updated")
+        await refreshBoxes()
+      }
+    } catch (error) {
+      toast.error("Failed to update box")
+    }
+  }
+
+  const updateArticle = async (articleId: string, name: string) => {
+    try {
+      const result = await import("@/actions/article").then((mod) => mod.updateArticle(articleId, name))
+
+      if (result.error) {
+        toast.error(result.error)
+      } else {
+        toast.success("Article updated")
+        await refreshBoxes()
+      }
+    } catch (error) {
+      toast.error("Failed to update article")
+    }
+  }
+
+  const toggleUnpack = async (id: string, unpacked: boolean) => {
+    // Optimistic update
+    const previousBoxes = [...boxes]
+    setBoxes((prev) =>
+      prev.map((box) => (box.id === id ? { ...box, unpacked } : box))
+    )
+
+    try {
+      const result = await import("@/actions/box").then((mod) =>
+        mod.toggleBoxUnpacked(id, unpacked)
+      )
+      if (result.error) {
+        setBoxes(previousBoxes)
+        toast.error(result.error)
+      } else {
+        toast.success(unpacked ? "Box unpacked" : "Box packed")
+      }
+    } catch (error) {
+      setBoxes(previousBoxes)
+      toast.error("Failed to update status")
+    }
+  }
+
   return (
     <BoxContext.Provider
       value={{
@@ -124,9 +179,11 @@ export function BoxProvider({ children }: { children: ReactNode }) {
         addBox,
         deleteBox,
         refreshBoxes,
-        updateBox: () => { },
+        updateBox,
+        toggleUnpack,
         addArticle,
-        deleteArticle
+        deleteArticle,
+        updateArticle
       }}
     >
       {children}

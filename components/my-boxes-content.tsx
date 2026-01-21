@@ -1,77 +1,110 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState } from "react"
+import { Search, Package, PackageCheck, Archive } from "lucide-react"
+import { Input } from "@/components/ui/input"
 import { CreateBoxDialog } from "@/components/create-box-dialog"
 import { BoxesGrid } from "@/components/boxes-grid"
 import { useBoxes } from "@/context/box-context"
-import { Search, Package } from "lucide-react"
-import { Input } from "@/components/ui/input"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export function MyBoxesContent() {
-  const { boxes } = useBoxes()
   const [searchQuery, setSearchQuery] = useState("")
+  const [activeFilter, setActiveFilter] = useState("all")
+  const { boxes } = useBoxes()
 
-  const filteredBoxes = useMemo(() => {
-    if (!searchQuery.trim()) return boxes
-    return boxes.filter((box) => box.name.toLowerCase().includes(searchQuery.toLowerCase()))
-  }, [boxes, searchQuery])
+  const filteredBoxes = boxes.filter((box) => {
+    const matchesSearch =
+      box.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      box.articleType.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      box.articles.some((article) => article.name.toLowerCase().includes(searchQuery.toLowerCase()))
+
+    const matchesFilter =
+      activeFilter === "all" ? true :
+        activeFilter === "unpacked" ? box.unpacked : !box.unpacked
+
+    return matchesSearch && matchesFilter
+  })
 
   const totalArticles = boxes.reduce((sum, box) => sum + box.articles.length, 0)
 
   return (
-    <main className="flex-1 px-4 py-6">
-      {/* Search Bar */}
-      <div className="mb-6">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+    <div className="space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <Package className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">My Boxes</h1>
+            <p className="text-sm text-muted-foreground">Manage and track your belongings</p>
+          </div>
+        </div>
+        <CreateBoxDialog />
+      </div>
+
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search by box name..."
+            placeholder="Search boxes or articles..."
+            className="pl-9 border-border bg-card/50"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="border-border bg-card pl-10"
           />
+        </div>
+
+        <Tabs value={activeFilter} onValueChange={setActiveFilter} className="w-full sm:w-auto">
+          <TabsList className="grid w-full grid-cols-3 bg-secondary/30 sm:w-[300px]">
+            <TabsTrigger value="all" className="text-xs">All</TabsTrigger>
+            <TabsTrigger value="packed" className="text-xs flex items-center gap-1.5">
+              <Archive className="h-3 w-3" /> Packed
+            </TabsTrigger>
+            <TabsTrigger value="unpacked" className="text-xs flex items-center gap-1.5">
+              <PackageCheck className="h-3 w-3" /> Unpacked
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </div>
+
+      {/* Stats Summary */}
+      <div className="flex items-center gap-4 text-xs text-muted-foreground">
+        <div className="flex items-center gap-1.5">
+          <Package className="h-3 w-3" />
+          <span>{boxes.length} Box{boxes.length !== 1 ? 'es' : ''}</span>
+        </div>
+        <div className="h-3 w-px bg-border" />
+        <div className="flex items-center gap-1.5">
+          <Archive className="h-3 w-3" />
+          <span>{totalArticles} Articles</span>
         </div>
       </div>
 
-      {/* Stats Bar */}
-      {boxes.length > 0 && (
-        <div className="mb-6 flex items-center gap-4 rounded-lg bg-secondary/50 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-primary" />
-            <span className="text-sm font-medium text-foreground">
-              {boxes.length} box{boxes.length !== 1 ? "es" : ""}
-            </span>
-          </div>
-          <div className="h-4 w-px bg-border" />
-          <span className="text-sm text-muted-foreground">
-            {totalArticles} total article{totalArticles !== 1 ? "s" : ""}
-          </span>
-        </div>
-      )}
-
-      {/* Empty State */}
       {boxes.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16">
-          <p className="mb-8 text-center text-lg text-muted-foreground">¿Don&apos;t you have any boxes?</p>
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-secondary/30">
+            <Package className="h-10 w-10 text-muted-foreground" />
+          </div>
+          <h3 className="mb-2 text-lg font-semibold text-foreground">No boxes found</h3>
+          <p className="mb-8 max-w-sm text-sm text-muted-foreground">
+            You haven&apos;t added any boxes yet. Start by creating your first box to organize your belongings.
+          </p>
           <CreateBoxDialog />
         </div>
       ) : (
         <div className="space-y-6">
-          {/* Boxes Grid */}
           {filteredBoxes.length > 0 ? (
             <BoxesGrid boxes={filteredBoxes} />
           ) : (
-            <div className="py-12 text-center text-muted-foreground">
-              No boxes found matching &quot;{searchQuery}&quot;
+            <div className="py-20 text-center">
+              <p className="text-muted-foreground">No boxes match your current search and filter.</p>
+              <Button variant="link" onClick={() => { setSearchQuery(""); setActiveFilter("all"); }}>
+                Clear all filters
+              </Button>
             </div>
           )}
-
-          {/* Add More Button */}
-          <div className="flex justify-center pt-4">
-            <CreateBoxDialog />
-          </div>
         </div>
       )}
-    </main>
+    </div>
   )
 }

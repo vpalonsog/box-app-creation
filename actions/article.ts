@@ -88,3 +88,35 @@ export async function deleteArticle(id: string) {
         return { error: "Failed to delete article" }
     }
 }
+
+export async function updateArticle(id: string, name: string) {
+    const session = await auth()
+
+    if (!session?.user?.id) {
+        return { error: "Unauthorized" }
+    }
+
+    try {
+        const article = await db.article.findUnique({
+            where: { id },
+            include: {
+                box: true
+            }
+        })
+
+        if (!article || article.box.userId !== session.user.id) {
+            return { error: "Unauthorized" }
+        }
+
+        await db.article.update({
+            where: { id },
+            data: { name },
+        })
+
+        revalidatePath("/my-boxes")
+        return { success: "Article updated" }
+    } catch (error) {
+        console.error("Update Article Error:", error)
+        return { error: "Failed to update article" }
+    }
+}

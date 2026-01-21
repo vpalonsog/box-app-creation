@@ -93,3 +93,56 @@ export async function deleteBox(id: string) {
         return { error: "Failed to delete box" }
     }
 }
+
+export async function updateBox(id: string, values: { name: string; articleType: string }) {
+    const session = await auth()
+
+    if (!session?.user?.id) {
+        return { error: "Unauthorized" }
+    }
+
+    try {
+        await db.box.update({
+            where: {
+                id,
+                userId: session.user.id,
+            },
+            data: {
+                name: values.name,
+                articleType: values.articleType,
+            },
+        })
+
+        revalidatePath("/my-boxes")
+        return { success: "Box updated!" }
+    } catch (error) {
+        console.error("Update Box Error:", error)
+        return { error: "Failed to update box" }
+    }
+}
+
+export async function toggleBoxUnpacked(id: string, unpacked: boolean) {
+    const session = await auth()
+
+    if (!session?.user?.id) {
+        return { error: "Unauthorized" }
+    }
+
+    try {
+        await db.box.update({
+            where: {
+                id,
+                userId: session.user.id,
+            },
+            data: {
+                unpacked,
+            },
+        })
+
+        revalidatePath("/my-boxes")
+        return { success: unpacked ? "Box unpacked!" : "Box packed!" }
+    } catch (error) {
+        console.error("Toggle Unpack Error:", error)
+        return { error: "Failed to update status" }
+    }
+}

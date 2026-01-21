@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Header } from "@/components/header"
+import { BoxesIllustration } from "@/components/boxes-illustration"
 import { ArrowRight, LogOut } from "lucide-react"
 
 export default function HomePage() {
@@ -8,13 +9,9 @@ export default function HomePage() {
       <Header />
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-8">
         <div className="flex max-w-md flex-col items-center text-center">
-          {/* Character Image */}
-          <div className="mb-8">
-            <img
-              src="/woman-long-ponytail-carrying-box.jpg"
-              alt="Brown-skinned woman with long straight black hair in a ponytail carrying a box with both arms"
-              className="h-56 w-56 object-contain sm:h-72 sm:w-72"
-            />
+          {/* Box Illustration */}
+          <div className="mb-4">
+            <BoxesIllustration />
           </div>
 
           {/* Welcome Message */}

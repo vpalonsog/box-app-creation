@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { AnimatedBox } from "@/components/animated-box"
+import { ModeToggle } from "@/components/mode-toggle"
 import { register } from "@/actions/register"
 import { toast } from "sonner"
 
@@ -85,7 +86,12 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-background flex flex-col items-center justify-center p-4">
+    <main className="min-h-screen flex flex-col items-center justify-center p-4 relative">
+      {/* Theme Toggle in top right */}
+      <div className="absolute top-4 right-4 z-50">
+        <ModeToggle />
+      </div>
+
       <div className="w-full max-w-md flex flex-col items-center gap-6">
         {/* Animated Box */}
         <div className="mb-4">

@@ -15,23 +15,23 @@ export function AnimatedBox() {
       scale: 1,
       transition: {
         duration: 0.8,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.22, 1, 0.36, 1] as any,
       }
     }
   }
 
-  // Realistic Box Colors
+  // Realistic Box Colors based on new palette: #FFE76A, #E0AB5B, #94784C, #6E4C41
   const colors = {
-    front: "#A67C52",
-    sideLeft: "#8B6543",
-    sideRight: "#C29B70",
-    interior: "#5D4037",
-    flap: "#D7CCC8",
-    tape: "#FFD54F"
+    front: "#E0AB5B", // Golden Tan
+    sideLeft: "#94784C", // Muted Brown
+    sideRight: "#E0AB5B",
+    interior: "#6E4C41", // Dark Brown
+    flap: "#F3DEA5", // Lighter variant of golden tan for contrast
+    tape: "rgba(255, 231, 106, 0.45)" // Bright Yellow (#FFE76A) as transparent tape
   }
 
   // Animation timing constants
-  const flapDelayBase = 1.0;
+  const flapDelayBase = 0.8;
   const flapDuration = 0.4;
 
   return (
@@ -56,10 +56,10 @@ export function AnimatedBox() {
           transition={{ duration: 0.8 }}
         />
 
-        {/* Box Interior (Visible when flaps are open) */}
+        {/* Box Interior */}
         <path d="M10 35 L50 15 L90 35 L50 55 Z" fill={colors.interior} />
 
-        {/* Main Box Structure (Front/Sides) */}
+        {/* Main Box Structure */}
         <path d="M10 35 L50 55 L90 35 L90 75 L50 95 L10 75 Z" fill={colors.front} stroke="#3E2723" strokeWidth="1" />
         <path d="M10 35 L10 75 L50 95 L50 55 Z" fill={colors.sideLeft} stroke="#3E2723" strokeWidth="1" />
         <path d="M90 35 L90 75 L50 95 L50 55 Z" fill={colors.sideRight} stroke="#3E2723" strokeWidth="1" />
@@ -68,76 +68,68 @@ export function AnimatedBox() {
 
         {/* 1. Back-Left Flap */}
         <motion.path
-          d="M10 35 L50 15 L30 -5 L-10 15 Z" // Open
+          d="M10 35 L50 15 L30 -5 L-10 15 Z"
           fill={colors.flap}
           stroke="#3E2723"
-          strokeWidth="1"
-          animate={{ d: "M10 35 L50 15 L50 35 L10 35 Z" }} // Closed (half-diamond)
-          transition={{ delay: flapDelayBase, duration: flapDuration, ease: "easeIn" }}
+          strokeWidth="0.5"
+          animate={{ d: "M10 35 L50 15 L50 35 L10 35 Z" }}
+          transition={{ delay: flapDelayBase, duration: flapDuration, ease: "easeInOut" }}
         />
 
         {/* 2. Back-Right Flap */}
         <motion.path
-          d="M50 15 L90 35 L110 15 L70 -5 Z" // Open
+          d="M50 15 L90 35 L110 15 L70 -5 Z"
           fill={colors.flap}
           stroke="#3E2723"
-          strokeWidth="1"
-          animate={{ d: "M50 15 L90 35 L50 35 L50 15 Z" }} // Closed
-          transition={{ delay: flapDelayBase + 0.15, duration: flapDuration, ease: "easeIn" }}
+          strokeWidth="0.5"
+          animate={{ d: "M50 15 L90 35 L50 35 L50 15 Z" }}
+          transition={{ delay: flapDelayBase + 0.1, duration: flapDuration, ease: "easeInOut" }}
         />
 
         {/* 3. Front-Right Flap */}
         <motion.path
-          d="M90 35 L50 55 L70 75 L110 55 Z" // Open
+          d="M90 35 L50 55 L70 75 L110 55 Z"
           fill={colors.flap}
           stroke="#3E2723"
-          strokeWidth="1"
-          animate={{ d: "M90 35 L50 55 L50 35 L90 35 Z" }} // Closed
-          transition={{ delay: flapDelayBase + 0.3, duration: flapDuration, ease: "easeIn" }}
+          strokeWidth="0.5"
+          animate={{ d: "M90 35 L50 55 L50 35 L90 35 Z" }}
+          transition={{ delay: flapDelayBase + 0.2, duration: flapDuration, ease: "easeInOut" }}
         />
 
-        {/* 4. Front-Left Flap (The last one to close) */}
+        {/* 4. Front-Left Flap */}
         <motion.path
-          d="M50 55 L10 35 L-10 55 L30 75 Z" // Open
+          d="M50 55 L10 35 L-10 55 L30 75 Z"
           fill={colors.flap}
           stroke="#3E2723"
-          strokeWidth="1"
-          animate={{ d: "M50 55 L10 35 L50 35 L50 55 Z" }} // Closed
-          transition={{ delay: flapDelayBase + 0.45, duration: flapDuration, ease: "easeIn" }}
+          strokeWidth="0.5"
+          animate={{ d: "M50 55 L10 35 L50 35 L50 55 Z" }}
+          transition={{ delay: flapDelayBase + 0.3, duration: flapDuration, ease: "easeInOut" }}
         />
 
-        {/* Tape seal covering the center meeting point */}
+        {/* Intersecting Tapes (Cross Pattern) */}
+        {/* Tape 1: Horizontal (Center-ish seam length) */}
         <motion.path
-          d="M30 35 L70 35"
+          d="M20 35 L80 35"
           stroke={colors.tape}
-          strokeWidth="5"
-          strokeLinecap="round"
+          strokeWidth="6"
+          strokeLinecap="butt"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ delay: flapDelayBase + 0.9, duration: 0.5, ease: "easeInOut" }}
+          transition={{ delay: flapDelayBase + 0.8, duration: 0.5, ease: "easeInOut" }}
         />
 
-        {/* Vertical tape segments for realism */}
+        {/* Tape 2: Vertical (Intercepting center 50,35) */}
         <motion.path
-          d="M30 35 L30 45"
+          d="M50 18 L50 52"
           stroke={colors.tape}
-          strokeWidth="5"
-          strokeLinecap="round"
+          strokeWidth="6"
+          strokeLinecap="butt"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ delay: flapDelayBase + 1.2, duration: 0.3 }}
-        />
-        <motion.path
-          d="M70 35 L70 45"
-          stroke={colors.tape}
-          strokeWidth="5"
-          strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ delay: flapDelayBase + 1.2, duration: 0.3 }}
+          transition={{ delay: flapDelayBase + 1.0, duration: 0.5, ease: "easeInOut" }}
         />
 
-        {/* Subtle shine on closing */}
+        {/* Shine feedback */}
         <motion.circle
           cx="50" cy="35" r="2"
           fill="white"
