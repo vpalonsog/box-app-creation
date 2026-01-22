@@ -21,16 +21,6 @@ import { toast } from "sonner"
 import { useLanguage } from "@/context/language-context"
 import { LanguageDialog } from "@/components/language-dialog"
 
-const LoginSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(1, "Password is required"),
-})
-
-const RegisterSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
-  name: z.string().min(1, "Name is required"),
-})
 
 export default function LoginPage() {
   const router = useRouter()
@@ -39,6 +29,17 @@ export default function LoginPage() {
   const { t } = useLanguage()
   const [showLanguageDialog, setShowLanguageDialog] = useState(false)
   const [pendingRoute, setPendingRoute] = useState<string | null>(null)
+
+  const LoginSchema = z.object({
+    email: z.string().email(t("validation.invalidEmail")),
+    password: z.string().min(1, t("validation.passwordRequired")),
+  })
+
+  const RegisterSchema = z.object({
+    email: z.string().email(t("validation.invalidEmail")),
+    password: z.string().min(6, t("validation.passwordMin")),
+    name: z.string().min(1, t("validation.nameRequired")),
+  })
 
   const loginForm = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),
@@ -67,7 +68,7 @@ export default function LoginPage() {
         setShowLanguageDialog(true)
       }
     } catch (error) {
-      toast.error("Something went wrong")
+      toast.error(t("toast.somethingWentWrong"))
     } finally {
       setIsLoading(false)
     }
@@ -85,7 +86,7 @@ export default function LoginPage() {
         registerForm.reset()
       }
     } catch (error) {
-      toast.error("Something went wrong")
+      toast.error(t("toast.somethingWentWrong"))
     } finally {
       setIsLoading(false)
     }

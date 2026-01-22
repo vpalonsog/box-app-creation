@@ -81,6 +81,10 @@ export const translations = {
         "toast.boxUnpacked": "Box unpacked",
         "toast.boxPacked": "Box packed",
         "toast.statusUpdateFailed": "Failed to update status",
+        "validation.invalidEmail": "Invalid email address",
+        "validation.passwordRequired": "Password is required",
+        "validation.passwordMin": "Password must be at least 6 characters",
+        "validation.nameRequired": "Name is required",
     },
     es: {
         "login.title": "Bienvenido de nuevo",
@@ -121,8 +125,8 @@ export const translations = {
         "boxCard.unpacked": "Desempacado",
         "boxCard.markAsPacked": "Marcar como empacado",
         "boxCard.markAsUnpacked": "Marcar como desempacado",
-        "boxCard.article": "articulo",
-        "boxCard.articles": "articulos",
+        "boxCard.article": "artículo",
+        "boxCard.articles": "artículos",
         "boxCard.hide": "Ocultar",
         "boxCard.show": "Mostrar",
         "boxCard.addArticlePlaceholder": "Añadir artículo...",
@@ -163,6 +167,10 @@ export const translations = {
         "toast.boxUnpacked": "Caja desempacada",
         "toast.boxPacked": "Caja empacada",
         "toast.statusUpdateFailed": "Error al actualizar el estado",
+        "validation.invalidEmail": "Correo electrónico inválido",
+        "validation.passwordRequired": "La contraseña es requerida",
+        "validation.passwordMin": "La contraseña debe tener al menos 6 caracteres",
+        "validation.nameRequired": "El nombre es requerido",
     }
 }
 
