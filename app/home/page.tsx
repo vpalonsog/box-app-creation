@@ -1,9 +1,14 @@
+"use client"
+
 import Link from "next/link"
 import { Header } from "@/components/header"
 import { BoxesIllustration } from "@/components/boxes-illustration"
 import { ArrowRight, LogOut } from "lucide-react"
+import { useLanguage } from "@/context/language-context"
 
 export default function HomePage() {
+  const { t } = useLanguage()
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
@@ -16,16 +21,16 @@ export default function HomePage() {
 
           {/* Welcome Message */}
           <h1 className="mb-4 text-balance text-2xl font-bold text-primary sm:text-3xl">
-            It's time to create your boxes
+            {t("home.welcome")}
           </h1>
-          <p className="mb-8 text-muted-foreground">Organize your articles digitally. Track everything in one place.</p>
+          <p className="mb-8 text-muted-foreground">{t("home.description")}</p>
 
           {/* CTA Link */}
           <Link
             href="/my-boxes"
             className="group flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg"
           >
-            My Boxes
+            {t("home.myBoxes")}
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Link>
 
@@ -35,7 +40,7 @@ export default function HomePage() {
             className="mt-6 flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             <LogOut className="h-4 w-4" />
-            Sign out
+            {t("home.signOut")}
           </Link>
         </div>
       </main>

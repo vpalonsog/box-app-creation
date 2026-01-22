@@ -6,6 +6,7 @@ import { BoxProvider } from "@/context/box-context"
 import { Toaster } from "@/components/ui/sonner"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SessionProvider } from "next-auth/react"
+import { LanguageProvider } from "@/context/language-context"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -31,9 +32,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SessionProvider>
-            <BoxProvider>{children}</BoxProvider>
-          </SessionProvider>
+          <LanguageProvider>
+            <SessionProvider>
+              <BoxProvider>{children}</BoxProvider>
+            </SessionProvider>
+          </LanguageProvider>
           <Analytics />
           <Toaster />
         </ThemeProvider>

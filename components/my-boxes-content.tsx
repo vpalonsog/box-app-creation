@@ -8,11 +8,13 @@ import { BoxesGrid } from "@/components/boxes-grid"
 import { useBoxes } from "@/context/box-context"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/context/language-context"
 
 export function MyBoxesContent() {
   const [searchQuery, setSearchQuery] = useState("")
   const [activeFilter, setActiveFilter] = useState("all")
   const { boxes } = useBoxes()
+  const { t } = useLanguage()
 
   const filteredBoxes = boxes.filter((box) => {
     const matchesSearch =
@@ -37,8 +39,8 @@ export function MyBoxesContent() {
             <Package className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">My Boxes</h1>
-            <p className="text-sm text-muted-foreground">Manage and track your belongings</p>
+            <h1 className="text-2xl font-bold text-foreground">{t("myBoxes.title")}</h1>
+            <p className="text-sm text-muted-foreground">{t("myBoxes.subtitle")}</p>
           </div>
         </div>
         <CreateBoxDialog />
@@ -48,7 +50,7 @@ export function MyBoxesContent() {
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search boxes or articles..."
+            placeholder={t("myBoxes.searchPlaceholder")}
             className="pl-9 border-border bg-card/50"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -57,12 +59,12 @@ export function MyBoxesContent() {
 
         <Tabs value={activeFilter} onValueChange={setActiveFilter} className="w-full sm:w-auto">
           <TabsList className="grid w-full grid-cols-3 bg-secondary/30 sm:w-[300px]">
-            <TabsTrigger value="all" className="text-xs">All</TabsTrigger>
+            <TabsTrigger value="all" className="text-xs">{t("myBoxes.all")}</TabsTrigger>
             <TabsTrigger value="packed" className="text-xs flex items-center gap-1.5">
-              <Archive className="h-3 w-3" /> Packed
+              <Archive className="h-3 w-3" /> {t("myBoxes.packed")}
             </TabsTrigger>
             <TabsTrigger value="unpacked" className="text-xs flex items-center gap-1.5">
-              <PackageCheck className="h-3 w-3" /> Unpacked
+              <PackageCheck className="h-3 w-3" /> {t("myBoxes.unpacked")}
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -72,12 +74,12 @@ export function MyBoxesContent() {
       <div className="flex items-center gap-4 text-xs text-muted-foreground">
         <div className="flex items-center gap-1.5">
           <Package className="h-3 w-3" />
-          <span>{boxes.length} Box{boxes.length !== 1 ? 'es' : ''}</span>
+          <span>{boxes.length} {boxes.length !== 1 ? t("myBoxes.statsBoxes") : t("myBoxes.statsBox")}</span>
         </div>
         <div className="h-3 w-px bg-border" />
         <div className="flex items-center gap-1.5">
           <Archive className="h-3 w-3" />
-          <span>{totalArticles} Articles</span>
+          <span>{totalArticles} {t("myBoxes.statsArticles")}</span>
         </div>
       </div>
 
@@ -86,9 +88,9 @@ export function MyBoxesContent() {
           <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-secondary/30">
             <Package className="h-10 w-10 text-muted-foreground" />
           </div>
-          <h3 className="mb-2 text-lg font-semibold text-foreground">No boxes found</h3>
+          <h3 className="mb-2 text-lg font-semibold text-foreground">{t("myBoxes.noBoxes")}</h3>
           <p className="mb-8 max-w-sm text-sm text-muted-foreground">
-            You haven&apos;t added any boxes yet. Start by creating your first box to organize your belongings.
+            {t("myBoxes.noBoxesDesc")}
           </p>
           <CreateBoxDialog />
         </div>
@@ -98,9 +100,9 @@ export function MyBoxesContent() {
             <BoxesGrid boxes={filteredBoxes} />
           ) : (
             <div className="py-20 text-center">
-              <p className="text-muted-foreground">No boxes match your current search and filter.</p>
+              <p className="text-muted-foreground">{t("myBoxes.noMatch")}</p>
               <Button variant="link" onClick={() => { setSearchQuery(""); setActiveFilter("all"); }}>
-                Clear all filters
+                {t("myBoxes.clearFilters")}
               </Button>
             </div>
           )}

@@ -18,6 +18,8 @@ import { AnimatedBox } from "@/components/animated-box"
 import { ModeToggle } from "@/components/mode-toggle"
 import { register } from "@/actions/register"
 import { toast } from "sonner"
+import { useLanguage } from "@/context/language-context"
+import { LanguageDialog } from "@/components/language-dialog"
 
 const LoginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -34,6 +36,9 @@ export default function LoginPage() {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [activeTab, setActiveTab] = useState("login")
+  const { t } = useLanguage()
+  const [showLanguageDialog, setShowLanguageDialog] = useState(false)
+  const [pendingRoute, setPendingRoute] = useState<string | null>(null)
 
   const loginForm = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),
@@ -58,7 +63,8 @@ export default function LoginPage() {
         toast.error("Invalid credentials")
       } else {
         toast.success("Logged in successfully")
-        router.push("/home")
+        setPendingRoute("/home")
+        setShowLanguageDialog(true)
       }
     } catch (error) {
       toast.error("Something went wrong")
@@ -85,12 +91,21 @@ export default function LoginPage() {
     }
   }
 
+  const handleLanguageClose = () => {
+    setShowLanguageDialog(false)
+    if (pendingRoute) {
+      router.push(pendingRoute)
+    }
+  }
+
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-4 relative">
       {/* Theme Toggle in top right */}
       <div className="absolute top-4 right-4 z-50">
         <ModeToggle />
       </div>
+
+      <LanguageDialog isOpen={showLanguageDialog} onClose={handleLanguageClose} />
 
       <div className="w-full max-w-md flex flex-col items-center gap-6">
         {/* Animated Box */}
@@ -100,8 +115,8 @@ export default function LoginPage() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-4">
-            <TabsTrigger value="login">Login</TabsTrigger>
-            <TabsTrigger value="register">Register</TabsTrigger>
+            <TabsTrigger value="login">{t("login.signIn")}</TabsTrigger>
+            <TabsTrigger value="register">{t("login.register")}</TabsTrigger>
           </TabsList>
 
           <AnimatePresence mode="wait">
@@ -115,13 +130,13 @@ export default function LoginPage() {
               <TabsContent value="login" className="mt-0">
                 <Card className="border-border shadow-lg bg-card/50 backdrop-blur-sm">
                   <CardHeader>
-                    <CardTitle>Welcome Back</CardTitle>
-                    <CardDescription>Enter your credentials to access your box.</CardDescription>
+                    <CardTitle>{t("login.title")}</CardTitle>
+                    <CardDescription>{t("login.description")}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="email">Email</Label>
+                        <Label htmlFor="email">{t("login.email")}</Label>
                         <div className="relative">
                           <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <Input id="email" className="pl-9" placeholder="hello@example.com" {...loginForm.register("email")} />
@@ -131,7 +146,7 @@ export default function LoginPage() {
                         )}
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="password">Password</Label>
+                        <Label htmlFor="password">{t("login.password")}</Label>
                         <div className="relative">
                           <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <Input id="password" type="password" className="pl-9" placeholder="••••••" {...loginForm.register("password")} />
@@ -141,7 +156,7 @@ export default function LoginPage() {
                         )}
                       </div>
                       <Button className="w-full" type="submit" disabled={isLoading}>
-                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Sign In"}
+                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : t("login.signIn")}
                       </Button>
                     </form>
 
@@ -153,13 +168,13 @@ export default function LoginPage() {
               <TabsContent value="register" className="mt-0">
                 <Card className="border-border shadow-lg bg-card/50 backdrop-blur-sm">
                   <CardHeader>
-                    <CardTitle>Create Account</CardTitle>
-                    <CardDescription>Start managing your digital boxes today.</CardDescription>
+                    <CardTitle>{t("register.title")}</CardTitle>
+                    <CardDescription>{t("register.description")}</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="name">Name</Label>
+                        <Label htmlFor="name">{t("register.name")}</Label>
                         <div className="relative">
                           <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <Input id="name" className="pl-9" placeholder="John Doe" {...registerForm.register("name")} />
@@ -169,7 +184,7 @@ export default function LoginPage() {
                         )}
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="register-email">Email</Label>
+                        <Label htmlFor="register-email">{t("register.email")}</Label>
                         <div className="relative">
                           <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <Input id="register-email" className="pl-9" placeholder="hello@example.com" {...registerForm.register("email")} />
@@ -179,7 +194,7 @@ export default function LoginPage() {
                         )}
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="register-password">Password</Label>
+                        <Label htmlFor="register-password">{t("register.password")}</Label>
                         <div className="relative">
                           <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <Input id="register-password" type="password" className="pl-9" placeholder="••••••" {...registerForm.register("password")} />
@@ -189,7 +204,7 @@ export default function LoginPage() {
                         )}
                       </div>
                       <Button className="w-full" type="submit" disabled={isLoading}>
-                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Create Account"}
+                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : t("register.create")}
                       </Button>
                     </form>
                   </CardContent>
@@ -199,8 +214,14 @@ export default function LoginPage() {
           </AnimatePresence>
         </Tabs>
 
-        <button onClick={() => router.push("/home")} className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors">
-          Continue as guest <ArrowRight className="h-4 w-4" />
+        <button
+          onClick={() => {
+            setPendingRoute("/home")
+            setShowLanguageDialog(true)
+          }}
+          className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors"
+        >
+          {t("login.guest")} <ArrowRight className="h-4 w-4" />
         </button>
       </div>
     </main>
