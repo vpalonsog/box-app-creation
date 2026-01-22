@@ -7,6 +7,7 @@ import { CreateBoxDialog } from "@/components/create-box-dialog"
 import { BoxesGrid } from "@/components/boxes-grid"
 import { useBoxes } from "@/context/box-context"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Button } from "@/components/ui/button"
 
 export function MyBoxesContent() {
   const [searchQuery, setSearchQuery] = useState("")

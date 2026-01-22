@@ -13,52 +13,55 @@ import { cn } from "@/lib/utils"
 
 interface BoxCardProps {
   box: Box
+  isSquare?: boolean
 }
 
-export function BoxCard({ box }: BoxCardProps) {
+export function BoxCard({ box, isSquare }: BoxCardProps) {
   const [expanded, setExpanded] = useState(false)
   const { deleteBox, addArticle, toggleUnpack } = useBoxes()
 
   return (
     <Card className={cn(
-      "border-border bg-card transition-all hover:shadow-md",
-      box.unpacked && "opacity-75 bg-secondary/10"
+      "border-border bg-card transition-all hover:shadow-md h-full overflow-hidden",
+      box.unpacked && "opacity-75 bg-secondary/10",
+      isSquare && "min-h-[280px] aspect-square flex flex-col"
     )}>
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between">
-          <div className="space-y-1">
-            <CardTitle className="flex items-center gap-2 text-primary">
-              <Package className="h-5 w-5" />
-              {box.name}
+      <CardHeader className={cn("pb-3", isSquare && "p-3 pb-2 space-y-0")}>
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1 min-w-0 flex-1">
+            <CardTitle className={cn("flex items-center gap-2 text-primary", isSquare ? "text-sm" : "text-lg")}>
+              <Package className={cn("h-5 w-5 shrink-0")} />
+              <span className="truncate block" title={box.name}>{box.name}</span>
               {box.unpacked && (
-                <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px] h-4">
+                <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px] h-4 shrink-0 px-1">
                   Unpacked
                 </Badge>
               )}
             </CardTitle>
-            <p className="text-xs text-muted-foreground">{box.articleType}</p>
+            <p className={cn("text-xs text-muted-foreground truncate", isSquare && "text-[11px]")}>{box.articleType}</p>
           </div>
-          <div className="flex items-center gap-1">
+          <div className={cn("flex items-center gap-0.5 shrink-0", isSquare && "flex-row")}>
             <Button
               variant="ghost"
               size="icon"
               className={cn(
                 "h-8 w-8",
+                isSquare && "h-7 w-7",
                 box.unpacked ? "text-emerald-600 hover:text-emerald-700 hover:bg-emerald-500/10" : "text-muted-foreground hover:text-primary"
               )}
               onClick={() => toggleUnpack(box.id, !box.unpacked)}
               title={box.unpacked ? "Mark as packed" : "Mark as unpacked"}
             >
-              <PackageCheck className={cn("h-4 w-4", box.unpacked && "fill-emerald-600/10")} />
+              <PackageCheck className={cn("h-4 w-4", isSquare && "h-3.5 w-3.5", box.unpacked && "fill-emerald-600/10")} />
             </Button>
             <EditBoxDialog box={box} />
             <DeleteBoxConfirm onConfirm={() => deleteBox(box.id)} />
           </div>
         </div>
       </CardHeader>
-      <CardContent className="pt-2">
+      <CardContent className={cn("pt-2", isSquare && "p-3 pt-0 flex-1 flex flex-col justify-between overflow-hidden")}>
         <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <span>
+          <span className={cn(isSquare && "text-sm")}>
             {box.articles.length} article{box.articles.length !== 1 ? "s" : ""}
           </span>
           {box.articles.length > 0 && (
@@ -66,7 +69,7 @@ export function BoxCard({ box }: BoxCardProps) {
               variant="ghost"
               size="sm"
               onClick={() => setExpanded(!expanded)}
-              className="h-auto p-1 text-primary"
+              className={cn("h-auto p-1 text-primary", isSquare && "text-sm")}
             >
               {expanded ? (
                 <>
@@ -81,7 +84,7 @@ export function BoxCard({ box }: BoxCardProps) {
           )}
         </div>
         {expanded && (
-          <div className="mt-3 space-y-3">
+          <div className={cn("mt-3 space-y-3", isSquare && "max-h-[150px] overflow-y-auto pr-1")}>
             <div className="flex flex-wrap gap-2">
               {box.articles.map((article) => (
                 <ArticleTag key={article.id} articleId={article.id} name={article.name} />
