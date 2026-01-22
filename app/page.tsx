@@ -20,6 +20,7 @@ import { register } from "@/actions/register"
 import { toast } from "sonner"
 import { useLanguage } from "@/context/language-context"
 import { LanguageDialog } from "@/components/language-dialog"
+import { translations } from "@/lib/translations"
 
 
 export default function LoginPage() {
@@ -63,7 +64,6 @@ export default function LoginPage() {
       if (result?.error) {
         toast.error(t("toast.invalidCredentials"))
       } else {
-        toast.success(t("toast.loginSuccess"))
         setPendingRoute("/home")
         setShowLanguageDialog(true)
       }
@@ -92,9 +92,11 @@ export default function LoginPage() {
     }
   }
 
-  const handleLanguageClose = () => {
+  const handleLanguageClose = (selectedLang?: "en" | "es") => {
     setShowLanguageDialog(false)
     if (pendingRoute) {
+      const lang = selectedLang || "en"
+      toast.success(translations[lang]["toast.loginSuccess"])
       router.push(pendingRoute)
     }
   }

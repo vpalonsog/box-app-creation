@@ -12,7 +12,7 @@ import { useLanguage } from "@/context/language-context"
 
 interface LanguageDialogProps {
     isOpen: boolean
-    onClose: () => void
+    onClose: (selectedLang?: "en" | "es") => void
 }
 
 export function LanguageDialog({ isOpen, onClose }: LanguageDialogProps) {
@@ -20,7 +20,7 @@ export function LanguageDialog({ isOpen, onClose }: LanguageDialogProps) {
 
     const handleSelect = (lang: "en" | "es") => {
         setLanguage(lang)
-        onClose()
+        onClose(lang)
     }
 
     return (
