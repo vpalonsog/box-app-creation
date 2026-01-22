@@ -4,6 +4,7 @@ import { useState } from "react"
 import { ChevronDown, ChevronUp, Package, Plus, Trash2, PackageCheck } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { useLanguage } from "@/context/language-context"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { type Box, useBoxes } from "@/context/box-context"
 import { EditBoxDialog } from "@/components/edit-box-dialog"
@@ -19,6 +20,7 @@ interface BoxCardProps {
 export function BoxCard({ box, isSquare }: BoxCardProps) {
   const [expanded, setExpanded] = useState(false)
   const { deleteBox, addArticle, toggleUnpack } = useBoxes()
+  const { t } = useLanguage()
 
   return (
     <Card className={cn(
@@ -34,7 +36,7 @@ export function BoxCard({ box, isSquare }: BoxCardProps) {
               <span className="truncate block" title={box.name}>{box.name}</span>
               {box.unpacked && (
                 <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px] h-4 shrink-0 px-1">
-                  Unpacked
+                  {t("boxCard.unpacked")}
                 </Badge>
               )}
             </CardTitle>
@@ -50,7 +52,7 @@ export function BoxCard({ box, isSquare }: BoxCardProps) {
                 box.unpacked ? "text-emerald-600 hover:text-emerald-700 hover:bg-emerald-500/10" : "text-muted-foreground hover:text-primary"
               )}
               onClick={() => toggleUnpack(box.id, !box.unpacked)}
-              title={box.unpacked ? "Mark as packed" : "Mark as unpacked"}
+              title={box.unpacked ? t("boxCard.markAsPacked") : t("boxCard.markAsUnpacked")}
             >
               <PackageCheck className={cn("h-4 w-4", isSquare && "h-3.5 w-3.5", box.unpacked && "fill-emerald-600/10")} />
             </Button>
@@ -62,7 +64,7 @@ export function BoxCard({ box, isSquare }: BoxCardProps) {
       <CardContent className={cn("pt-2", isSquare && "p-3 pt-0 flex-1 flex flex-col justify-between overflow-hidden")}>
         <div className="flex items-center justify-between text-sm text-muted-foreground">
           <span className={cn(isSquare && "text-sm")}>
-            {box.articles.length} article{box.articles.length !== 1 ? "s" : ""}
+            {box.articles.length} {box.articles.length !== 1 ? t("boxCard.articles") : t("boxCard.article")}
           </span>
           {box.articles.length > 0 && (
             <Button
@@ -73,11 +75,11 @@ export function BoxCard({ box, isSquare }: BoxCardProps) {
             >
               {expanded ? (
                 <>
-                  Hide <ChevronUp className="ml-1 h-4 w-4" />
+                  {t("boxCard.hide")} <ChevronUp className="ml-1 h-4 w-4" />
                 </>
               ) : (
                 <>
-                  Show <ChevronDown className="ml-1 h-4 w-4" />
+                  {t("boxCard.show")} <ChevronDown className="ml-1 h-4 w-4" />
                 </>
               )}
             </Button>
@@ -93,7 +95,7 @@ export function BoxCard({ box, isSquare }: BoxCardProps) {
             <div className="flex gap-2">
               <input
                 type="text"
-                placeholder="Add article..."
+                placeholder={t("boxCard.addArticlePlaceholder")}
                 className="flex-1 rounded-md border border-input bg-background px-3 py-1 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {

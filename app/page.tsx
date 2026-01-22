@@ -60,9 +60,9 @@ export default function LoginPage() {
       })
 
       if (result?.error) {
-        toast.error("Invalid credentials")
+        toast.error(t("toast.invalidCredentials"))
       } else {
-        toast.success("Logged in successfully")
+        toast.success(t("toast.loginSuccess"))
         setPendingRoute("/home")
         setShowLanguageDialog(true)
       }
@@ -80,7 +80,7 @@ export default function LoginPage() {
       if (result.error) {
         toast.error(result.error)
       } else {
-        toast.success("Account created! Please log in.")
+        toast.success(t("toast.accountCreated"))
         setActiveTab("login")
         registerForm.reset()
       }

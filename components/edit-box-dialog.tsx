@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { useBoxes, type Box } from "@/context/box-context"
+import { useLanguage } from "@/context/language-context"
 
 interface EditBoxDialogProps {
     box: Box
@@ -13,6 +14,7 @@ interface EditBoxDialogProps {
 export function EditBoxDialog({ box }: EditBoxDialogProps) {
     const [open, setOpen] = useState(false)
     const [name, setName] = useState(box.name)
+    const { t } = useLanguage()
     const [articleType, setArticleType] = useState(box.articleType)
     const [newArticle, setNewArticle] = useState("")
     const { updateBox, addArticle, deleteArticle } = useBoxes()
@@ -62,19 +64,19 @@ export function EditBoxDialog({ box }: EditBoxDialogProps) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2 text-primary">
                         <Package className="h-5 w-5" />
-                        Edit Box & Articles
+                        {t("editDialog.title")}
                     </DialogTitle>
                 </DialogHeader>
                 <div className="flex flex-col gap-4 pt-4">
                     <div className="space-y-4 rounded-lg bg-secondary/30 p-4">
-                        <h4 className="text-sm font-semibold text-primary">Box Details</h4>
+                        <h4 className="text-sm font-semibold text-primary">{t("editDialog.boxDetails")}</h4>
                         <div className="space-y-2">
                             <Label htmlFor="edit-name" className="text-foreground">
-                                Box Name
+                                {t("createDialog.nameLabel")}
                             </Label>
                             <Input
                                 id="edit-name"
-                                placeholder="e.g., Kitchen Supplies"
+                                placeholder={t("createDialog.namePlaceholder")}
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 className="border-border bg-background"
@@ -82,11 +84,11 @@ export function EditBoxDialog({ box }: EditBoxDialogProps) {
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="edit-type" className="text-foreground">
-                                Article Type
+                                {t("createDialog.typeLabel")}
                             </Label>
                             <Input
                                 id="edit-type"
-                                placeholder="e.g., Electronics, Clothes, Books"
+                                placeholder={t("createDialog.typePlaceholder")}
                                 value={articleType}
                                 onChange={(e) => setArticleType(e.target.value)}
                                 className="border-border bg-background"
@@ -95,7 +97,7 @@ export function EditBoxDialog({ box }: EditBoxDialogProps) {
                     </div>
 
                     <div className="space-y-3 px-1">
-                        <Label className="text-sm font-semibold text-primary">Manage Article List</Label>
+                        <Label className="text-sm font-semibold text-primary">{t("createDialog.articlesLabel")}</Label>
 
                         {/* Current Articles */}
                         <div className="flex flex-wrap gap-2">
@@ -115,14 +117,14 @@ export function EditBoxDialog({ box }: EditBoxDialogProps) {
                                     </span>
                                 ))
                             ) : (
-                                <p className="text-xs text-muted-foreground italic">No articles yet.</p>
+                                <p className="text-xs text-muted-foreground italic">{t("editDialog.noArticles")}</p>
                             )}
                         </div>
 
                         {/* Quick Add */}
                         <div className="flex gap-2">
                             <Input
-                                placeholder="Add new article..."
+                                placeholder={t("editDialog.addNewArticlePlaceholder")}
                                 value={newArticle}
                                 onChange={(e) => setNewArticle(e.target.value)}
                                 onKeyDown={(e) => e.key === "Enter" && handleAddArticle()}
@@ -135,7 +137,7 @@ export function EditBoxDialog({ box }: EditBoxDialogProps) {
                     </div>
 
                     <Button onClick={handleClose} className="mt-2 w-full" disabled={!name.trim() || !articleType.trim()}>
-                        Done
+                        {t("editDialog.submit")}
                     </Button>
                 </div>
             </DialogContent>

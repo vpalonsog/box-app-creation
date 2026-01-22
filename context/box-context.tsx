@@ -4,6 +4,7 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from "
 import { useSession } from "next-auth/react"
 import { createBox, deleteBox as deleteBoxAction, getBoxes } from "@/actions/box"
 import { toast } from "sonner"
+import { useLanguage } from "./language-context"
 
 export interface Article {
   id: string
@@ -41,6 +42,7 @@ const BoxContext = createContext<BoxContextType | undefined>(undefined)
 export function BoxProvider({ children }: { children: ReactNode }) {
   const { status } = useSession()
   const [boxes, setBoxes] = useState<Box[]>([])
+  const { t } = useLanguage()
 
   const refreshBoxes = async () => {
     try {
@@ -64,10 +66,10 @@ export function BoxProvider({ children }: { children: ReactNode }) {
         toast.error(result.error)
         return
       }
-      toast.success("Box created!")
+      toast.success(t("toast.boxCreated"))
       await refreshBoxes()
     } catch (error) {
-      toast.error("Failed to create box")
+      toast.error(t("toast.boxCreationFailed"))
     }
   }
 
@@ -82,11 +84,11 @@ export function BoxProvider({ children }: { children: ReactNode }) {
         setBoxes(previousBoxes)
         toast.error(result.error)
       } else {
-        toast.success("Box deleted")
+        toast.success(t("toast.boxDeleted"))
       }
     } catch (error) {
       setBoxes(previousBoxes)
-      toast.error("Failed to delete box")
+      toast.error(t("toast.boxDeletionFailed"))
     }
   }
 
@@ -97,11 +99,11 @@ export function BoxProvider({ children }: { children: ReactNode }) {
       if (result.error) {
         toast.error(result.error)
       } else {
-        toast.success("Article added")
+        toast.success(t("toast.articleAdded"))
         await refreshBoxes()
       }
     } catch (error) {
-      toast.error("Failed to add article")
+      toast.error(t("toast.articleAdditionFailed"))
     }
   }
 
@@ -112,11 +114,11 @@ export function BoxProvider({ children }: { children: ReactNode }) {
       if (result.error) {
         toast.error(result.error)
       } else {
-        toast.success("Article deleted")
+        toast.success(t("toast.articleDeleted"))
         await refreshBoxes()
       }
     } catch (error) {
-      toast.error("Failed to delete article")
+      toast.error(t("toast.articleDeletionFailed"))
     }
   }
 
@@ -126,11 +128,11 @@ export function BoxProvider({ children }: { children: ReactNode }) {
       if (result.error) {
         toast.error(result.error)
       } else {
-        toast.success("Box updated")
+        toast.success(t("toast.boxUpdated"))
         await refreshBoxes()
       }
     } catch (error) {
-      toast.error("Failed to update box")
+      toast.error(t("toast.boxUpdateFailed"))
     }
   }
 
@@ -141,11 +143,11 @@ export function BoxProvider({ children }: { children: ReactNode }) {
       if (result.error) {
         toast.error(result.error)
       } else {
-        toast.success("Article updated")
+        toast.success(t("toast.articleUpdated"))
         await refreshBoxes()
       }
     } catch (error) {
-      toast.error("Failed to update article")
+      toast.error(t("toast.articleUpdateFailed"))
     }
   }
 
@@ -164,11 +166,11 @@ export function BoxProvider({ children }: { children: ReactNode }) {
         setBoxes(previousBoxes)
         toast.error(result.error)
       } else {
-        toast.success(unpacked ? "Box unpacked" : "Box packed")
+        toast.success(unpacked ? t("toast.boxUnpacked") : t("toast.boxPacked"))
       }
     } catch (error) {
       setBoxes(previousBoxes)
-      toast.error("Failed to update status")
+      toast.error(t("toast.statusUpdateFailed"))
     }
   }
 

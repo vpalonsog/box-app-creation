@@ -7,11 +7,13 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { useBoxes, type Article } from "@/context/box-context"
+import { useLanguage } from "@/context/language-context"
 
 export function CreateBoxDialog() {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
   const [articleType, setArticleType] = useState("")
+  const { t } = useLanguage()
   const [articles, setArticles] = useState<Article[]>([])
   const [newArticle, setNewArticle] = useState("")
   const { addBox } = useBoxes()
@@ -32,7 +34,6 @@ export function CreateBoxDialog() {
       addBox({
         name: name.trim(),
         articleType: articleType.trim(),
-        articles,
       })
       setName("")
       setArticleType("")
@@ -59,24 +60,24 @@ export function CreateBoxDialog() {
       <DialogTrigger asChild>
         <button className="flex h-32 w-32 flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary/50 bg-card text-primary transition-all hover:border-primary hover:bg-secondary/50">
           <Plus className="h-10 w-10" />
-          <span className="text-sm font-medium">Add Box</span>
+          <span className="text-sm font-medium">{t("createDialog.trigger")}</span>
         </button>
       </DialogTrigger>
       <DialogContent className="mx-4 max-w-[calc(100vw-2rem)] rounded-xl bg-card sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-primary">
             <Package className="h-5 w-5" />
-            Create New Box
+            {t("createDialog.title")}
           </DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-4 pt-4">
           <div className="space-y-2">
             <Label htmlFor="name" className="text-foreground">
-              Box Name
+              {t("createDialog.nameLabel")}
             </Label>
             <Input
               id="name"
-              placeholder="e.g., Kitchen Supplies"
+              placeholder={t("createDialog.namePlaceholder")}
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="border-border bg-background"
@@ -84,21 +85,21 @@ export function CreateBoxDialog() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="type" className="text-foreground">
-              Article Type
+              {t("createDialog.typeLabel")}
             </Label>
             <Input
               id="type"
-              placeholder="e.g., Electronics, Clothes, Books"
+              placeholder={t("createDialog.typePlaceholder")}
               value={articleType}
               onChange={(e) => setArticleType(e.target.value)}
               className="border-border bg-background"
             />
           </div>
           <div className="space-y-2">
-            <Label className="text-foreground">Articles List</Label>
+            <Label className="text-foreground">{t("createDialog.articlesLabel")}</Label>
             <div className="flex gap-2">
               <Input
-                placeholder="Add an article..."
+                placeholder={t("createDialog.addArticlePlaceholder")}
                 value={newArticle}
                 onChange={(e) => setNewArticle(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAddArticle()}
@@ -128,7 +129,7 @@ export function CreateBoxDialog() {
             )}
           </div>
           <Button onClick={handleSubmit} className="mt-2 w-full" disabled={!name.trim() || !articleType.trim()}>
-            Create Box
+            {t("createDialog.submit")}
           </Button>
         </div>
       </DialogContent>
