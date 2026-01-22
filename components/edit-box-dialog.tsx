@@ -55,7 +55,7 @@ export function EditBoxDialog({ box }: EditBoxDialogProps) {
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-muted-foreground hover:text-primary"
+                    className="h-7 w-7 sm:h-8 sm:w-8 text-muted-foreground hover:text-primary"
                 >
                     <Pencil className="h-4 w-4" />
                 </Button>
