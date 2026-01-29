@@ -2,12 +2,15 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, Home, Package } from "lucide-react"
+import { Menu, Home, Package, LogOut } from "lucide-react"
+import { signOut } from "next-auth/react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
+import { useLanguage } from "@/context/language-context"
 
 export function HamburgerMenu() {
   const [open, setOpen] = useState(false)
+  const { t } = useLanguage()
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -31,7 +34,7 @@ export function HamburgerMenu() {
               className="flex items-center gap-3 rounded-lg px-3 py-3 text-foreground transition-colors hover:bg-secondary"
             >
               <Home className="h-5 w-5" />
-              <span className="font-medium">Home</span>
+              <span className="font-medium">{t("nav.home")}</span>
             </Link>
             <Link
               href="/my-boxes"
@@ -39,11 +42,22 @@ export function HamburgerMenu() {
               className="flex items-center gap-3 rounded-lg px-3 py-3 text-foreground transition-colors hover:bg-secondary"
             >
               <Package className="h-5 w-5" />
-              <span className="font-medium">My Boxes</span>
+              <span className="font-medium">{t("home.myBoxes")}</span>
             </Link>
+
+            <button
+              onClick={() => {
+                setOpen(false)
+                signOut({ callbackUrl: "/" })
+              }}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-foreground transition-colors hover:bg-secondary"
+            >
+              <LogOut className="h-5 w-5" />
+              <span className="font-medium">{t("home.signOut")}</span>
+            </button>
           </nav>
         </div>
       </SheetContent>
-    </Sheet>
+    </Sheet >
   )
 }

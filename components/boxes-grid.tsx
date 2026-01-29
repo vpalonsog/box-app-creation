@@ -25,6 +25,16 @@ export function BoxesGrid({ boxes }: BoxesGridProps) {
 
   const types = Object.keys(groupedBoxes)
 
+  if (boxes.length > 3) {
+    return (
+      <div className="grid grid-cols-1 gap-4 sm:gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 px-0">
+        {boxes.map((box) => (
+          <BoxCard key={box.id} box={box} isSquare />
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div className="flex flex-col gap-6">
       {types.map((type) => {
@@ -34,7 +44,7 @@ export function BoxesGrid({ boxes }: BoxesGridProps) {
         if (hasMultiple) {
           // Wrap multiple boxes of same type in a container
           return (
-            <div key={type} className="rounded-xl border-2 border-primary/30 bg-secondary/30 p-4">
+            <div key={type} className="rounded-xl border-2 border-primary/30 bg-secondary/30 p-3 sm:p-4">
               <div className="mb-3 flex items-center gap-2">
                 <Package className="h-5 w-5 text-primary" />
                 <h3 className="font-semibold capitalize text-primary">{type}</h3>
@@ -42,7 +52,7 @@ export function BoxesGrid({ boxes }: BoxesGridProps) {
                   {typeBoxes.length} boxes
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:gap-4 sm:grid-cols-2">
                 {typeBoxes.map((box) => (
                   <BoxCard key={box.id} box={box} />
                 ))}

@@ -4,75 +4,76 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Columbia blue, Phthalo blue, Alice blue theme */
-  --background: #f0f8ff; /* Alice blue */
-  --foreground: #000f89; /* Phthalo blue */
+  /* New Color Palette: #FFE76A, #E0AB5B, #94784C, #6E4C41 */
+  --background: #fffdf2; /* Very light version of #FFE76A */
+  --foreground: #6e4c41; /* Dark Brown */
   --card: #ffffff;
-  --card-foreground: #000f89;
+  --card-foreground: #6e4c41;
   --popover: #ffffff;
-  --popover-foreground: #000f89;
-  --primary: #000f89; /* Phthalo blue */
-  --primary-foreground: #f0f8ff;
-  --secondary: #b4d4e7; /* Columbia blue */
-  --secondary-foreground: #000f89;
-  --muted: #b4d4e7;
-  --muted-foreground: #4a5568;
-  --accent: #b4d4e7;
-  --accent-foreground: #000f89;
+  --popover-foreground: #6e4c41;
+  --primary: #e0ab5b; /* Golden Tan */
+  --primary-foreground: #ffffff;
+  --secondary: #ffe76a; /* Bright Yellow */
+  --secondary-foreground: #6e4c41;
+  --muted: #f5f0e1;
+  --muted-foreground: #94784c; /* Brownish Gray */
+  --accent: #ffe76a;
+  --accent-foreground: #6e4c41;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #b4d4e7;
-  --input: #b4d4e7;
-  --ring: #000f89;
-  --chart-1: #000f89;
-  --chart-2: #b4d4e7;
-  --chart-3: #5a8fb8;
-  --chart-4: #87ceeb;
-  --chart-5: #f0f8ff;
+  --border: #e0ab5b;
+  --input: #e0ab5b;
+  --ring: #e0ab5b;
+  --chart-1: #e0ab5b;
+  --chart-2: #ffe76a;
+  --chart-3: #94784c;
+  --chart-4: #6e4c41;
+  --chart-5: #d4a373;
   --radius: 0.75rem;
-  --sidebar: #f0f8ff;
-  --sidebar-foreground: #000f89;
-  --sidebar-primary: #000f89;
-  --sidebar-primary-foreground: #f0f8ff;
-  --sidebar-accent: #b4d4e7;
-  --sidebar-accent-foreground: #000f89;
-  --sidebar-border: #b4d4e7;
-  --sidebar-ring: #000f89;
+  --sidebar: #fffdf2;
+  --sidebar-foreground: #6e4c41;
+  --sidebar-primary: #e0ab5b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffe76a;
+  --sidebar-accent-foreground: #6e4c41;
+  --sidebar-border: #e0ab5b;
+  --sidebar-ring: #e0ab5b;
 }
 
 .dark {
-  --background: #0a1628;
-  --foreground: #f0f8ff;
-  --card: #1a2744;
-  --card-foreground: #f0f8ff;
-  --popover: #1a2744;
-  --popover-foreground: #f0f8ff;
-  --primary: #b4d4e7;
-  --primary-foreground: #000f89;
-  --secondary: #2d4a6f;
-  --secondary-foreground: #f0f8ff;
-  --muted: #2d4a6f;
-  --muted-foreground: #a0aec0;
-  --accent: #2d4a6f;
-  --accent-foreground: #f0f8ff;
-  --destructive: #dc2626;
+  /* Dark Mode based on palette */
+  --background: #1a1614; /* Deep neutral dark */
+  --foreground: #ffe76a;
+  --card: #2d2623;
+  --card-foreground: #ffe76a;
+  --popover: #2d2623;
+  --popover-foreground: #ffe76a;
+  --primary: #ffe76a;
+  --primary-foreground: #1a1614;
+  --secondary: #94784c;
+  --secondary-foreground: #ffe76a;
+  --muted: #2d2623;
+  --muted-foreground: #e0ab5b;
+  --accent: #e0ab5b;
+  --accent-foreground: #1a1614;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #2d4a6f;
-  --input: #2d4a6f;
-  --ring: #b4d4e7;
-  --chart-1: #b4d4e7;
-  --chart-2: #5a8fb8;
-  --chart-3: #87ceeb;
-  --chart-4: #000f89;
-  --chart-5: #f0f8ff;
-  --sidebar: #1a2744;
-  --sidebar-foreground: #f0f8ff;
-  --sidebar-primary: #b4d4e7;
-  --sidebar-primary-foreground: #000f89;
-  --sidebar-accent: #2d4a6f;
-  --sidebar-accent-foreground: #f0f8ff;
-  --sidebar-border: #2d4a6f;
-  --sidebar-ring: #b4d4e7;
+  --border: #6e4c41;
+  --input: #6e4c41;
+  --ring: #ffe76a;
+  --chart-1: #ffe76a;
+  --chart-2: #e0ab5b;
+  --chart-3: #94784c;
+  --chart-4: #6e4c41;
+  --chart-5: #8c7851;
+  --sidebar: #2d2623;
+  --sidebar-foreground: #ffe76a;
+  --sidebar-primary: #ffe76a;
+  --sidebar-primary-foreground: #1a1614;
+  --sidebar-accent: #94784c;
+  --sidebar-accent-foreground: #ffe76a;
+  --sidebar-border: #6e4c41;
+  --sidebar-ring: #ffe76a;
 }
 
 @theme inline {
@@ -122,5 +123,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: 
+      url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='4' y='4' width='10' height='10' rx='2' fill='%236e4c41' fill-opacity='0.08'/%3E%3Crect x='24' y='24' width='10' height='10' rx='2' fill='%236e4c41' fill-opacity='0.08'/%3E%3C/svg%3E");
+    background-attachment: fixed;
   }
 }
