@@ -55,9 +55,9 @@ export function EditBoxDialog({ box }: EditBoxDialogProps) {
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="h-7 w-7 sm:h-8 sm:w-8 text-muted-foreground hover:text-primary"
+                    className="h-10 w-10 sm:h-8 sm:w-8 text-muted-foreground hover:text-primary"
                 >
-                    <Pencil className="h-4 w-4" />
+                    <Pencil className="h-5 w-5 sm:h-4 sm:w-4" />
                 </Button>
             </DialogTrigger>
             <DialogContent className="mx-4 max-w-[calc(100vw-2rem)] rounded-xl bg-card sm:max-w-md">

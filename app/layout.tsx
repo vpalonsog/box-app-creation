@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { BoxProvider } from "@/context/box-context"
@@ -16,6 +16,18 @@ export const metadata: Metadata = {
   title: "Box App - Organize Your Boxes",
   description: "Create and manage your boxes digitally. Track articles by type and keep everything organized.",
   generator: 'v0.app'
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  // Also setting these to safe values for iOS
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fffdf2" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1614" },
+  ],
 }
 
 export default function RootLayout({

@@ -27,9 +27,9 @@ export function DeleteBoxConfirm({ onConfirm }: DeleteBoxConfirmProps) {
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="h-7 w-7 sm:h-8 sm:w-8 text-muted-foreground hover:text-destructive"
+                    className="h-10 w-10 sm:h-8 sm:w-8 text-muted-foreground hover:text-destructive"
                 >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-5 w-5 sm:h-4 sm:w-4" />
                 </Button>
             </AlertDialogTrigger>
             <AlertDialogContent className="rounded-xl border-border bg-card">

@@ -28,11 +28,11 @@ export function BoxCard({ box, isSquare }: BoxCardProps) {
       box.unpacked && "opacity-75 bg-secondary/10",
       isSquare && "min-h-[280px] aspect-square flex flex-col"
     )}>
-      <CardHeader className={cn("p-1.5 pb-2 sm:p-4 sm:pb-3", isSquare && "p-1.5 pb-1 space-y-0")}>
-        <div className="flex items-start justify-between gap-0.5 sm:gap-2">
+      <CardHeader className={cn("p-3 sm:p-4", isSquare && "p-2 space-y-0")}>
+        <div className="flex items-start justify-between gap-2">
           <div className="space-y-1 min-w-0 flex-1">
-            <CardTitle className={cn("flex items-start gap-2 text-primary", isSquare ? "text-sm" : "text-lg")}>
-              <Package className={cn("h-5 w-5 shrink-0 mt-0.5")} />
+            <CardTitle className={cn("flex items-start gap-2 text-primary", isSquare ? "text-base sm:text-lg" : "text-lg sm:text-xl")}>
+              <Package className={cn("h-5 w-5 sm:h-6 sm:w-6 shrink-0 mt-0.5")} />
               <div className="min-w-0 flex-1 flex flex-wrap items-center gap-1.5">
                 <span className="whitespace-normal break-words leading-tight" title={box.name}>
                   {box.name}
@@ -46,19 +46,19 @@ export function BoxCard({ box, isSquare }: BoxCardProps) {
             </CardTitle>
             <p className={cn("text-xs text-muted-foreground whitespace-normal break-words", isSquare && "text-[11px]")}>{box.articleType}</p>
           </div>
-          <div className={cn("flex items-center gap-0 shrink-0", isSquare && "flex-row")}>
+          <div className={cn("flex items-center gap-1 sm:gap-0 shrink-0", isSquare && "flex-row")}>
             <Button
               variant="ghost"
               size="icon"
               className={cn(
-                "h-7 w-7 sm:h-8 sm:w-8 shrink-0",
-                isSquare && "h-7 w-7",
+                "h-10 w-10 sm:h-8 sm:w-8 shrink-0", // Large on mobile, compact on desktop
+                isSquare && "h-8 w-8",
                 box.unpacked ? "text-emerald-600 hover:text-emerald-700 hover:bg-emerald-500/10" : "text-muted-foreground hover:text-primary"
               )}
               onClick={() => toggleUnpack(box.id, !box.unpacked)}
               title={box.unpacked ? t("boxCard.markAsPacked") : t("boxCard.markAsUnpacked")}
             >
-              <PackageCheck className={cn("h-4 w-4", isSquare && "h-3.5 w-3.5", box.unpacked && "fill-emerald-600/10")} />
+              <PackageCheck className={cn("h-5 w-5 sm:h-4 sm:w-4", isSquare && "h-4 w-4", box.unpacked && "fill-emerald-600/10")} />
             </Button>
             <div className="shrink-0">
               <EditBoxDialog box={box} />
