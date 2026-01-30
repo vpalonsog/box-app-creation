@@ -34,6 +34,7 @@ export function CreateBoxDialog() {
       addBox({
         name: name.trim(),
         articleType: articleType.trim(),
+        articles: articles.map(a => ({ name: a.name })),
       })
       setName("")
       setArticleType("")
