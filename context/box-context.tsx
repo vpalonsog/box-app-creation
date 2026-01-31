@@ -27,7 +27,7 @@ export interface Box {
 
 interface BoxContextType {
   boxes: Box[]
-  addBox: (box: { name: string; articleType: string }) => Promise<void>
+  addBox: (box: { name: string; articleType: string; articles?: { name: string }[] }) => Promise<void>
   deleteBox: (id: string) => Promise<void>
   refreshBoxes: () => Promise<void>
   updateBox: (id: string, values: { name: string; articleType: string }) => Promise<void>
@@ -59,7 +59,7 @@ export function BoxProvider({ children }: { children: ReactNode }) {
     }
   }, [status])
 
-  const addBox = async (box: { name: string; articleType: string }) => {
+  const addBox = async (box: { name: string; articleType: string; articles?: { name: string }[] }) => {
     try {
       const result = await createBox(box)
       if (result.error) {
