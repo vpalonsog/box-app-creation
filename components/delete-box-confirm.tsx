@@ -44,7 +44,11 @@ export function DeleteBoxConfirm({ onConfirm }: DeleteBoxConfirmProps) {
                         {t("deleteDialog.cancel")}
                     </AlertDialogCancel>
                     <AlertDialogAction
-                        onClick={onConfirm}
+                        onClick={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            onConfirm()
+                        }}
                         className="rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
                         {t("deleteDialog.confirm")}
