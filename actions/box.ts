@@ -32,9 +32,11 @@ export async function createBox(values: z.infer<typeof CreateBoxSchema>) {
                 userId: session.user.id,
                 name,
                 articleType,
-                articles: {
-                    create: articles?.map(a => ({ name: a.name })),
-                }
+                ...(articles && articles.length > 0 && {
+                    articles: {
+                        create: articles.map(a => ({ name: a.name })),
+                    }
+                })
             },
         })
 
